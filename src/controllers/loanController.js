@@ -22,5 +22,17 @@ export const LoanController = {
     } catch (err) {
       res.status(500).json({ error: err.message });
     }
+  },
+  // === ENDPOINT BARU: Top 3 Peminjam ===
+  async getTopBorrowers(req, res) {
+    try {
+      const topBorrowers = await LoanModel.getTopBorrowers();
+      res.json({
+        message: "Berhasil mengambil Top 3 Peminjam",
+        data: topBorrowers
+      });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
   }
 };
